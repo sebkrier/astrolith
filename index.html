@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ASTROLITH — Interactive Three.js pixel-art and low-poly WebGL2 shader tableau." />
+    <title>ASTROLITH — Pixel-Art & Low-Poly Shader Tableau</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b1026'/%3E%3Cpolygon points='16,3 24,18 16,29 8,18' fill='%2388e2ff'/%3E%3Cpolygon points='16,3 24,18 16,20' fill='%23eefbff' opacity='.6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="Astrolith 3D interactive shader animation"></canvas>
+
+    <div id="hud" class="hud">
+      <div class="hud-corner hud-bottom-left">
+        <div class="title-block">
+          <span class="title-mark">ASTROLITH</span>
+          <span class="title-sub" id="mood-label">Astral Twilight</span>
+        </div>
+
+        <div class="control-row" role="group" aria-label="Camera views">
+          <button class="pill active" data-cam="0">Overlook</button>
+          <button class="pill" data-cam="1">Citadel</button>
+          <button class="pill" data-cam="2">Sanctuary</button>
+          <button class="pill" data-cam="3">Orbital</button>
+          <button class="pill" data-cam="4">Panorama</button>
+        </div>
+
+        <div class="control-row" role="group" aria-label="Atmospheric palettes">
+          <button class="pill mood-pill active" data-mood="0"><span class="swatch sw-twilight"></span>Twilight</button>
+          <button class="pill mood-pill" data-mood="1"><span class="swatch sw-courtyard"></span>Courtyard</button>
+          <button class="pill mood-pill" data-mood="2"><span class="swatch sw-memory"></span>Memory</button>
+          <button class="pill mood-pill" data-mood="3"><span class="swatch sw-solstice"></span>Solstice</button>
+        </div>
+      </div>
+
+      <div class="hud-corner hud-bottom-right">
+        <div class="control-row">
+          <button class="pill" id="btn-pixel" title="Cycle pixel grid resolution">Pixel: 2.5px</button>
+          <button class="pill active" id="btn-ink" title="Toggle ligne-claire ink & Bayer dithering">Ink &amp; Dither</button>
+          <button class="pill active" id="btn-tour" title="Toggle gentle camera drift">Drift</button>
+          <button class="pill" id="btn-sound" title="Toggle generative ambient synth">Audio: Off</button>
+          <button class="pill icon-pill" id="btn-hide" title="Hide interface (H)">H</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="hud-reveal" class="hud-reveal hidden" title="Show interface (H)">UI</button>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
